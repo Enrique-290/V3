@@ -1,54 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Dinamita POS v3</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinamita POS — v3</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="login">
-    <h2>Iniciar Sesión</h2>
-    <input type="text" id="usuario" placeholder="Usuario" />
-    <input type="password" id="pin" placeholder="PIN" />
-    <button onclick="login()">Entrar</button>
-    <button onclick="resetPin()">Restablecer PIN</button>
+<div id="loginOverlay" class="overlay show">
+  <div class="overlay-card">
+    <h2>Acceso</h2>
+    <label>Rol</label>
+    <select id="loginRol"><option value="cajero">Cajero</option><option value="admin">Admin</option></select>
+    <label>PIN</label>
+    <input id="loginPin" type="password" placeholder="PIN" />
+    <div class="row">
+      <button id="btnLogin">Entrar</button>
+      <button id="btnResetPin" class="ghost">Restablecer PIN</button>
+    </div>
+    <small>Por defecto: Admin 1234 · Cajero 0000</small>
   </div>
-  <div id="app" style="display:none;">
-    <aside id="menu">
-      <button onclick="mostrar('ventas')">Ventas</button>
-      <button onclick="mostrar('productos')">Productos</button>
-      <button onclick="mostrar('servicios')">Servicios</button>
-      <button onclick="mostrar('compras')">Compras</button>
-      <button onclick="mostrar('clientes')">Clientes</button>
-      <button onclick="mostrar('reportes')">Reportes</button>
-      <button onclick="mostrar('config')">Config</button>
-      <button onclick="mostrar('ticket')">Ticket</button>
-    </aside>
-    <main id="contenido">
-      <h1>Bienvenido a Dinamita POS v3</h1>
-      <div id="ventas" class="seccion">Módulo de Ventas</div>
-      <div id="productos" class="seccion">Módulo de Productos</div>
-      <div id="servicios" class="seccion">Módulo de Servicios</div>
-      <div id="compras" class="seccion">Módulo de Compras</div>
-      <div id="clientes" class="seccion">Módulo de Clientes</div>
-      <div id="reportes" class="seccion">Módulo de Reportes</div>
-      <div id="config" class="seccion">Módulo de Configuración</div>
-      <div id="ticket" class="seccion">
-        <h2>Ticket de Prueba</h2>
-        <pre id="ticketPreview">
-Dinamita Gym
-----------------------------
-Producto       Cant  Total
-Proteína         1   $500
-Agua             2   $40
-----------------------------
-TOTAL:               $540
-----------------------------
-Gracias por su compra 💥
-        </pre>
-      </div>
-    </main>
+</div>
+
+<header class="topbar">
+  <button id="btnSidebar" class="ghost">☰</button>
+  <div class="brand"><span>💥</span><b>Dinamita POS</b> <small>v3</small></div>
+  <div class="top-actions"><span id="rolBadge" class="badge"></span></div>
+</header>
+
+<aside id="sidebar" class="sidebar">
+  <div class="sidebar-header"><div class="logo">💥</div><div class="name">DINAMITA</div><button id="collapseBtn" class="ghost">⟨⟨</button></div>
+  <nav>
+    <a class="nav-btn" href="#/ventas">🛒 Ventas</a>
+    <a class="nav-btn" href="#/productos">📦 Productos</a>
+    <a class="nav-btn" href="#/servicios">🎟️ Servicios</a>
+    <a class="nav-btn" href="#/compras">📥 Compras</a>
+    <a class="nav-btn" href="#/clientes">👥 Clientes</a>
+    <a class="nav-btn" href="#/reportes">📊 Reportes</a>
+    <a class="nav-btn" href="#/config">⚙️ Config</a>
+  </nav>
+</aside>
+
+<main id="content"><div id="view"></div></main>
+
+<button id="ticketToggle" class="ticket-toggle">🧾 Ticket</button>
+<section id="ticket" class="ticket hidden">
+  <div class="ticket-paper" id="ticketPaper">
+    <div class="t-header">
+      <img id="t-logo" style="max-width:120px;max-height:60px;display:none"/>
+      <div id="t-negocio">Dinamita Gym</div>
+      <div id="t-sucursal"></div>
+      <div id="t-direccion"></div>
+      <div id="t-telefono"></div>
+      <div id="t-whatsapp"></div>
+    </div>
+    <div class="t-meta"><span id="t-folio"></span> <span id="t-fecha" class="right"></span></div>
+    <pre id="t-lines" class="mono"></pre>
+    <div class="t-totales mono">
+      Subtotal: <span id="t-subtotal">0.00</span>
+      IVA: <span id="t-iva">0.00</span>
+      TOTAL: <span id="t-total">0.00</span>
+      Métodos: <span id="t-metodo"></span>
+    </div>
+    <canvas id="qr" width="120" height="120" style="margin:auto"></canvas>
+    <div id="t-pie" class="center">Gracias por su compra en Dinamita Gym 💥</div>
+    <button id="btnPrintTicket" class="printBtn">Imprimir</button>
   </div>
+</section>
+
+<script src="app.js"></script>
 </body>
 </html>
